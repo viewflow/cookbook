@@ -17,6 +17,7 @@ ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
     'cookbook.legacy_db.airdata',
+
     'viewflow',
     'django.contrib.admin',
     'django.contrib.auth',
