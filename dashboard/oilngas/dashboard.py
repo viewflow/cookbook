@@ -220,7 +220,7 @@ def make_count_figure(well_statuses, well_types, year_slider):
     dff = utils.filter_dataframe(oildata.dataframe, well_statuses, well_types, [1960, 2017])
     g = dff[['API_WellNo', 'Date_Well_Completed']]
     g.index = g['Date_Well_Completed']
-    g = g.resample('A').count()
+    g = g.resample('YE').count()
 
     colors = []
     for i in range(1960, 2018):
