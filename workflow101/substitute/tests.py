@@ -1,4 +1,4 @@
-from django.contrib.auth.models import User
+from django.contrib.auth.models import Permission, User
 from django.test import TestCase, override_settings
 from django.urls import path
 
@@ -94,7 +94,12 @@ class Test(TestCase):  # noqa: D101
         self.assertEqual(STATUS.NEW, task.status)
         self.assertIsNone(task.owner)
 
-        # bob grabs it from the queue
+        # bob grabs it from the queue, that needs an access to the flow
+        self.bob.user_permissions.add(
+            Permission.objects.get(
+                content_type__app_label="viewflow", codename="view_process"
+            )
+        )
         self.assertTrue(self.client.login(username="bob", password="bob"))
         response = self.client.post(
             self.reverse(SubstituteFlow.approve, "assign"), {"_continue": 1}

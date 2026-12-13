@@ -189,6 +189,14 @@ class Test(TestCase):
             node_task(process, OrderFulfillment.fulfill).status, STATUS.DONE
         )
 
+    def test_subprocess_task_detail_renders(self):
+        # regression: the child flow is not registered as a viewset, the
+        # subprocess link on the task detail page must degrade to plain text
+        process = self._place_order(out_of_stock=False)
+        task = node_task(process, OrderFulfillment.fulfill)
+        response = self.client.get(task.reverse("detail"))
+        self.assertEqual(response.status_code, 200)
+
     def test_child_error_end_triggers_parent_backorder(self):
         process = self._place_order(out_of_stock=True)
         process.refresh_from_db()

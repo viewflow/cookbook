@@ -79,7 +79,7 @@ class DjangoStatsDashboard(Dashboard):
                 'y': list(data.values()),
             }],
             'layout': {
-                'title': 'Authenticated users',
+                'title': {'text': 'Authenticated users'},
                 'plot_bgcolor': '#F9F9F9',
                 'paper_bgcolor': '#F9F9F9',
                 'xaxis': {
@@ -105,7 +105,7 @@ class DjangoStatsDashboard(Dashboard):
 
             }],
             'layout': {
-                'title': 'Registration statistics',
+                'title': {'text': 'Registration statistics'},
                 'plot_bgcolor': '#F9F9F9',
                 'paper_bgcolor': '#F9F9F9',
                 'xaxis': {

@@ -35,6 +35,18 @@ class Test(TestCase):  # noqa: D101
         )
         self.assertEqual(response.status_code, 302)
 
+    def test_checkout_city_options_without_country(self):
+        # regression: the "Country" placeholder, or a country deleted from
+        # the public demo database, raised Country.DoesNotExist
+        form_url = reverse("forms:checkout_form")
+        for query in ["", "1"]:
+            response = self.client.options(
+                form_url,
+                HTTP_X_REQUEST_SELECT_OPTIONS=f"field=city&query={query}",
+            )
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json(), {"data": []})
+
     def test_contact_form(self):
         form_url = reverse("forms:contact_form")
         response = self.client.get(form_url)

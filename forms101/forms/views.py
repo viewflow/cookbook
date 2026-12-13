@@ -27,12 +27,16 @@ class CheckoutFormView(generic.FormView):
                 country_names = [
                     country[1]
                     for country in COUNTRY_CHOICES
-                    if str(country[0]) == query
+                    if country[0] and str(country[0]) == query
                 ]
-                if not country_names:
-                    return
-
-                cities = Country.objects.get(name=country_names[0]).cities.all()
+                # the "Country" placeholder, or a country removed from the
+                # public demo database, has no cities to offer
+                country = (
+                    Country.objects.filter(name=country_names[0]).first()
+                    if country_names
+                    else None
+                )
+                cities = country.cities.all() if country else []
 
                 return JsonResponse(
                     {

@@ -250,7 +250,7 @@ def make_count_figure(well_statuses, well_types, year_slider):
         ],
         'layout': {
             **commont_graph_layout,
-            'title': 'Completed Wells/Year',
+            'title': {'text': 'Completed Wells/Year'},
             'dragmode': 'select',
             'showlegend': False,
             'autosize': True,
@@ -273,7 +273,7 @@ def make_main_figure(well_statuses, well_types, year_slider, main_graph_layout):
 
     graph_layout = {
         **commont_graph_layout,
-        'title': 'Satellite Overview',
+        'title': {'text': 'Satellite Overview'},
         'mapbox': {
             'accesstoken': mapbox_access_token,
             'style': 'light',
@@ -337,7 +337,7 @@ def make_individual_figure(main_graph_hover):
             'data': [],
             'layout': {
                 **commont_graph_layout,
-                'title': oildata.dataset[chosen[0]]['Well_Name'],
+                'title': {'text': oildata.dataset[chosen[0]]['Well_Name']},
                 'annotations': [{
                     'text': 'No data available',
                     'x': 0.5,
@@ -399,7 +399,7 @@ def make_individual_figure(main_graph_hover):
         'data': [gas_data, oil_data, water_data],
         'layout': {
             **commont_graph_layout,
-            'title': oildata.dataset[chosen[0]]['Well_Name'],
+            'title': {'text': oildata.dataset[chosen[0]]['Well_Name']},
         }
     }
 
@@ -466,7 +466,7 @@ def make_aggregate_figure(well_statuses, well_types, year_slider, main_graph_hov
         'data': [gas_data, oil_data, water_data],
         'layout': {
             **commont_graph_layout,
-            'title': 'Aggregate: ' + options.WELL_TYPES[well_type]
+            'title': {'text': 'Aggregate: ' + options.WELL_TYPES[well_type]}
         }
     }
 
@@ -518,7 +518,7 @@ def make_pie_figure(well_statuses, well_types, year_slider):
         'data': data,
         'layout': {
             **commont_graph_layout,
-            'title': 'Production Summary: {} to {}'.format(year_slider[0], year_slider[1]),
+            'title': {'text': 'Production Summary: {} to {}'.format(year_slider[0], year_slider[1])},
             'font': {'color': '#777777'},
             'legend': {
                 'font': {'color': '#CCCCCC', 'size': '10'},
