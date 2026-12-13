@@ -1,1 +1,15 @@
-_articles/chatgpt/.env
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Local data and settings of the samples
+*.sqlite3
+.media/
+.env
+
+.DS_Store
